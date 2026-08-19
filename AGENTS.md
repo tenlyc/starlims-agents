@@ -1,0 +1,31 @@
+# Workspace Instructions
+
+Published copy: https://github.com/tenlyc/starlims-agents
+
+## STARLIMS
+
+- Never check in a STARLIMS item autonomously.
+- After checkout, editing, validation, and save are complete, leave the item checked out and tell the user to perform Check In manually.
+- After every STARLIMS item modification, always Save the local working copy to the STARLIMS server and report whether the server sync succeeded. Do not stop after editing only the local file.
+- Only call a STARLIMS Check In operation when the user explicitly requests Check In in the current conversation.
+- For STARLIMS form checkout and save operations, use `CHS` by default. Use `ENG` only when `CHS` is unavailable; do not default to `GER`.
+- When the user @-references a STARLIMS page, form, script, or datasource in chat, treat it as already checked out. Edit the local working copy and Save directly; do not call checkout again unless the user asks or Save fails because the item is not checked out. Re-checkout overwrites local edits.
+- Never write UTF-8 BOM to STARLIMS working copies (especially `.xml` forms). PowerShell `Set-Content -Encoding UTF8` adds a BOM on Windows and will break Check In (`SyncDesignResources`: invalid data at root level). Prefer the editor/Write tools, or write UTF-8 without BOM.
+- SSL block comments cannot contain `;` — the comment ends at the first semicolon. Write `/*text*/;` (semicolon after `*/`, never inside). After editing `.ssl` files, check Cursor Problems/linter for `ssl-lsp` errors before Save.
+
+## SSL language reference
+
+When developing or diagnosing SSL and a built-in function, class, keyword, operator, or type is not documented locally, look it up in the unofficial STARLIMS v11 SSL reference: https://mahoskye.github.io/starlims-ssl-reference/
+
+- Use it for built-ins (functions, classes, keywords, operators, types, SQL helpers). Prefer fetching the relevant reference page over guessing signatures or behavior.
+- Workspace code and live STARLIMS behavior still take precedence if they disagree with the site.
+
+## TENOSQL scratch datasource
+
+`TENOSQL` is the shared scratch pad for ad-hoc SQL: test queries, inspect data, and diagnose production issues. Prefer it over creating one-off datasources or editing unrelated SQL.
+
+- Local file: `Default Server/Applications/RunCreateResultsEntryRunApprov/RUNBUILD_RESENT_APPROVE/DataSources/TENOSQL.slsql`
+- STARLIMS URI: `/Applications/RunCreateResultsEntryRunApprov/RUNBUILD_RESENT_APPROVE/DataSources/TENOSQL`
+- Workflow: write the SQL in the local `.slsql` → `save_item` to the STARLIMS server → `execute_data_source` with that URI. Do not execute until Save succeeded.
+- Prefer `SELECT` for investigation. Use `UPDATE`/`DELETE` only when the user explicitly asked to change data, and confirm the filter (for example `ORDNO`) before Save/execute.
+- This item is a scratch pad. Do not Check In leftover test SQL. After a session, leave the working copy as-is unless the user asks to restore it.
