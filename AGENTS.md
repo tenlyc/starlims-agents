@@ -13,6 +13,14 @@ Published copy: https://github.com/tenlyc/starlims-agents
 - Never write UTF-8 BOM to STARLIMS working copies (especially `.xml` forms). PowerShell `Set-Content -Encoding UTF8` adds a BOM on Windows and will break Check In (`SyncDesignResources`: invalid data at root level). Prefer the editor/Write tools, or write UTF-8 without BOM.
 - SSL block comments cannot contain `;` — the comment ends at the first semicolon. Write `/*text*/;` (semicolon after `*/`, never inside). After editing `.ssl` files, check Cursor Problems/linter for `ssl-lsp` errors before Save.
 
+## STARLIMS form resources and localization
+
+- Never hard-code user-facing prompt text in STARLIMS pages or HTML Form code. This includes button captions, validation messages, confirmation dialogs, success or failure notices, exception messages, and workflow-stage prompts.
+- Store every user-facing prompt in the form's Resources and reference it from code by Resource ID (for example, `form.Resources["ResourceId"]`). Use placeholders such as `{0}` for runtime values instead of concatenating localized sentences in code.
+- Preserve existing Resource IDs when changing wording. New Resource IDs must be stable, descriptive, language-neutral identifiers and must have both Chinese (`CHS`) and English (`ENG`) values.
+- After adding or changing any form prompt, provide the user with two complete importable Resource XML documents: one Chinese and one English. Each document must use `<?xml version="1.0" encoding="utf-16"?>`, a `<Resources>` root, and paired `<Resource><Id>...</Id><Value>...</Value></Resource>` entries, with each ID and value kept together for direct copy/import.
+- Resource XML delivery is required even when the STARLIMS plugin cannot save Resources automatically. Clearly state whether Resources were synchronized to the server or still require the user to import and save them manually.
+
 ## SSL language reference
 
 When developing or diagnosing SSL and a built-in function, class, keyword, operator, or type is not documented locally, look it up in the unofficial STARLIMS v11 SSL reference: https://mahoskye.github.io/starlims-ssl-reference/
