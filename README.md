@@ -37,8 +37,8 @@ Repository: https://github.com/tenlyc/starlims-agents
 | --- | --- |
 | Check In | 不要自动 Check In。改完并 Save 后保持检出，由人工 Check In。 |
 | Save | 每次改 STARLIMS 对象后必须 Save 到服务器，并汇报是否成功。不要只改本地文件就结束。 |
-| 表单语言 | 检出/保存表单默认用 `CHS`；没有 `CHS` 再用 `ENG`；不要默认 `GER`。 |
-| 表单多语言资源 | 页面按钮、校验、确认、成功/失败、异常及流程提示不得硬编码，统一通过 Resource ID 引用并同时维护 `CHS`、`ENG`。每次新增或修改提示词后，必须向用户提供中英文两份完整、可直接导入的 Resource XML，并说明是否已同步到服务器。 |
+| 表单语言 | 仅在新检出表单时默认用 `CHS`。编辑或保存已检出表单前，必须从服务器源代码管理状态确认实际签出语言，并核对本地 XML 的 `languageID`；不得根据页面名称、描述或默认配置推断。 |
+| 表单多语言资源 | 页面按钮、校验、确认、成功/失败、异常及流程提示不得硬编码，统一通过 Resource ID 引用并同时维护 `CHS`、`ENG`。每次新增或修改提示词后，提供仅包含本次变更项的中英文两份可导入 Resource XML，并说明是否已同步到服务器。 |
 | 已引用对象 | 用户在对话里 @ 了页面/表单/脚本/数据源时，视为已检出，直接改本地并 Save，不要重新 checkout（会覆盖本地修改）。 |
 | 编码 | 不要给工作副本写 UTF-8 BOM。Windows 上 PowerShell `Set-Content -Encoding UTF8` 会加 BOM，导致 Check In 失败。 |
 | SSL 注释 | 块注释里不能出现 `;`，注释在第一个分号处结束。写成 `/*text*/;`（分号在 `*/` 后面）。 |
@@ -95,8 +95,8 @@ Do not commit the full STARLIMS workspace here. This repo is only for agent inst
 | --- | --- |
 | Check In | Never Check In autonomously. After edit and Save, leave the item checked out for a manual Check In. |
 | Save | After every STARLIMS item change, Save to the server and report whether sync succeeded. Do not stop after editing only the local file. |
-| Form language | Use `CHS` by default for form checkout/save. Use `ENG` only when `CHS` is unavailable. Do not default to `GER`. |
-| Form localization resources | Do not hard-code button captions, validation, confirmation, success/failure, exception, or workflow prompts. Reference prompts by Resource ID and maintain both `CHS` and `ENG`. After every prompt change, provide complete importable Chinese and English Resource XML documents and state whether they were synchronized to the server. |
+| Form language | Default to `CHS` only for a new form checkout. Before editing or saving an existing checkout, read its actual language from server source control and verify the local XML `languageID`; never infer it from the page name, description, or configured default. |
+| Form localization resources | Do not hard-code button captions, validation, confirmation, success/failure, exception, or workflow prompts. Reference prompts by Resource ID and maintain both `CHS` and `ENG`. After every prompt change, provide importable Chinese and English Resource XML documents containing only the entries changed in that task, and state whether they were synchronized to the server. |
 | @-referenced items | If the user @-references a page, form, script, or datasource, treat it as already checked out. Edit the local copy and Save. Do not check out again (that overwrites local edits). |
 | Encoding | Never write a UTF-8 BOM to STARLIMS working copies. PowerShell `Set-Content -Encoding UTF8` on Windows adds a BOM and breaks Check In. |
 | SSL comments | Block comments cannot contain `;` — the comment ends at the first semicolon. Write `/*text*/;` (semicolon after `*/`). |
